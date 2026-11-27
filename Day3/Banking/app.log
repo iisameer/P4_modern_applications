@@ -1,0 +1,18 @@
+2026-11-26 06:32:14 - INFO - Banking application started
+2026-11-26 06:32:14 - INFO - Withdrawal requested: Rs.5000
+2026-11-26 06:32:14 - DEBUG - Current balance: Rs.10000
+2026-11-26 06:32:14 - INFO - Withdrawal successful: Rs.5000
+2026-11-26 06:32:14 - DEBUG - Remaining balance: Rs.5000
+2026-11-26 06:32:14 - INFO - Withdrawal requested: Rs.15000
+2026-11-26 06:32:14 - DEBUG - Current balance: Rs.5000
+2026-11-26 06:32:14 - WARNING - Insufficient account balance
+2026-11-26 06:32:14 - INFO - Withdrawal requested: Rs.-100
+2026-11-26 06:32:14 - DEBUG - Current balance: Rs.5000
+2026-11-26 06:32:14 - WARNING - Invalid withdrawal amount
+2026-11-26 06:32:14 - ERROR - Unable to connect to database
+Traceback (most recent call last):
+  File "/home/iisameer615/Desktop/Cisco/Day3/Banking/main.py", line 46, in connect_database
+    raise ConnectionError("Database connection failed")
+ConnectionError: Database connection failed
+2026-11-26 06:32:14 - CRITICAL - Banking server is unavailable
+2026-11-26 06:32:14 - INFO - Banking application stopped
