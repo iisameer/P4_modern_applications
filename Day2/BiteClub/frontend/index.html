@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e7354b">
+  <title>BiteClub | Good food, right here</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand" aria-label="BiteClub home">bite<span>club</span><b>.</b></a>
+    <div class="location"><i data-lucide="map-pin"></i><div><label for="location">DELIVERING TO</label><select id="location"><option>Indiranagar, Bengaluru</option><option>Koramangala, Bengaluru</option><option>Whitefield, Bengaluru</option></select></div></div>
+    <nav aria-label="Main navigation"><button id="delivery-nav" class="nav-button active" aria-label="Delivery" title="Browse restaurants"><i data-lucide="bike"></i><span>Delivery</span></button><button id="orders-button" class="nav-button" aria-label="Orders" title="Your orders"><i data-lucide="receipt-text"></i><span>Orders</span></button></nav>
+    <button id="cart-button" class="bag-button" aria-label="Open bag" title="Open food bag"><i data-lucide="shopping-bag"></i><span>Bag</span><b id="cart-count">0</b></button>
+  </header>
+  <main>
+    <section class="discovery-band"><div class="container"><div class="page-heading"><div><p class="eyebrow"><span class="live-dot"></span>YOUR NEIGHBOURHOOD, ON A PLATE</p><h1>Good food. Right here<span>.</span></h1><p>The usual favourites. A few new obsessions.</p></div><div class="delivery-note"><i data-lucide="bike"></i><span>A little craving.<br><strong>A delicious delivery.</strong></span></div></div>
+      <div class="search-box"><i data-lucide="search"></i><input id="search" type="search" placeholder="Search restaurants, cuisines, or dishes" aria-label="Search restaurants and dishes"><kbd aria-hidden="true">Explore</kbd></div>
+      <div id="cuisines" class="cuisine-list" role="group" aria-label="Choose cuisine"></div>
+    </div></section>
+    <section class="restaurants-section container" aria-labelledby="restaurants-title"><div class="section-heading"><div><h2 id="restaurants-title">Your next favourite spot</h2><p id="results-count" role="status">Finding something delicious...</p></div><label class="sort-label"><i data-lucide="arrow-up-down"></i><select id="sort" aria-label="Sort restaurants"><option value="recommended">Recommended</option><option value="rating">Top rated</option><option value="time">Fastest delivery</option><option value="price">Price: low to high</option></select></label></div>
+      <div class="filter-row"><div class="filter-options"><button class="filter-button" id="veg-filter" aria-pressed="false"><span class="veg-symbol" aria-hidden="true"></span>Pure veg</button><button class="filter-button" id="rating-filter" aria-pressed="false"><i data-lucide="star"></i>Rated 4.7+</button><button class="filter-button" id="fast-filter" aria-pressed="false"><i data-lucide="timer"></i>Under 30 min</button><button class="filter-button" id="favourites-filter" aria-pressed="false"><i data-lucide="heart"></i>Saved</button></div><span class="curation-note">LOCAL KITCHENS. BIG FLAVOURS.</span></div>
+      <div id="restaurant-grid" class="restaurant-grid" aria-live="polite"><div class="empty-state">Loading restaurants...</div></div>
+    </section>
+    <section class="promise-band"><div class="container promise-inner"><div><i data-lucide="utensils-crossed"></i><h3>Made with care.<br>Picked for your cravings.</h3></div><p>From your neighbourhood kitchens<br>to your favourite corner of the couch.</p><span>BITECLUB / BENGALURU</span></div></section>
+  </main>
+  <footer class="container site-footer"><a href="/" class="brand">bite<span>club</span><b>.</b></a><p>A little hungry? You're in good company.</p><span>Demo orders and payments. No real deliveries.</span></footer>
+  <button id="chat-button" class="chat-launcher" title="Chat with Bite"><i data-lucide="sparkles"></i><span>Ask Bite</span><span class="chat-online"></span></button>
+  <dialog id="menu-dialog" class="menu-dialog" aria-labelledby="menu-title"><div id="menu-content"></div></dialog>
+  <dialog id="cart-dialog" class="drawer" aria-labelledby="bag-title"><div class="dialog-heading"><div><p class="eyebrow">A BAG FULL OF GOOD THINGS</p><h2 id="bag-title">Your food bag</h2></div><button class="icon-button" data-close="cart-dialog" aria-label="Close bag" title="Close bag"><i data-lucide="x"></i></button></div><div id="cart-items" class="cart-items"></div><div id="cart-summary"></div></dialog>
+  <dialog id="switch-dialog" class="switch-dialog" aria-labelledby="switch-title"><div class="switch-icon"><i data-lucide="shopping-bag"></i></div><h2 id="switch-title">A new restaurant?</h2><p>Your bag has dishes from another kitchen. Start fresh with this restaurant?</p><button class="primary-button" id="replace-cart">Replace bag</button><button class="secondary-button" id="keep-cart">Keep my current bag</button></dialog>
+  <dialog id="checkout-dialog" class="checkout-dialog" aria-labelledby="checkout-title"><div class="dialog-heading"><div><p class="eyebrow">LET'S MAKE IT A MEAL</p><h2 id="checkout-title">Checkout</h2></div><button class="icon-button" data-close="checkout-dialog" aria-label="Close checkout" title="Close checkout"><i data-lucide="x"></i></button></div><div id="checkout-content"></div></dialog>
+  <dialog id="orders-dialog" class="orders-dialog" aria-labelledby="orders-title"><div class="dialog-heading"><div><p class="eyebrow">FROM THEIR KITCHEN TO YOUR DOOR</p><h2 id="orders-title">Your orders</h2></div><button class="icon-button" data-close="orders-dialog" aria-label="Close orders" title="Close orders"><i data-lucide="x"></i></button></div><div id="orders-content"></div></dialog>
+  <dialog id="chat-dialog" class="chat-dialog" aria-labelledby="chat-title"><div class="chat-heading"><div class="bot-avatar"><i data-lucide="sparkles"></i></div><div><h2 id="chat-title">Bite, your food friend</h2><p id="chat-mode">Local food guide</p></div><button class="icon-button" id="clear-chat" aria-label="Clear conversation" title="Clear conversation"><i data-lucide="rotate-ccw"></i></button><button class="icon-button" data-close="chat-dialog" aria-label="Close chat" title="Close chat"><i data-lucide="x"></i></button></div><div id="chat-messages" class="chat-messages" role="log" aria-live="polite"></div><div class="chat-suggestions"><button data-prompt="Vegetarian pizza under 350">Veg pizza</button><button data-prompt="Recommend something affordable">On a budget</button><button data-prompt="Track my order">My order</button></div><form id="chat-form" class="chat-form"><input id="chat-input" aria-label="Message Bite" placeholder="What's on your mind (or menu)?" maxlength="1000" required autocomplete="off"><button class="send-button" aria-label="Send message" title="Send message" type="submit"><i data-lucide="arrow-up"></i></button></form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
