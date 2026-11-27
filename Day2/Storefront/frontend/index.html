@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>FORM | Everyday essentials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <div class="announcement">A little more everyday. Free shipping on orders $100+ <span>US delivery</span></div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="FORM home">FORM<span class="brand-dot"></span></a>
+    <nav aria-label="Main navigation"><button class="nav-link active" id="shop-button">Shop</button><button class="nav-link" id="orders-button">My orders</button></nav>
+    <div class="header-right"><span class="demo-label"><span></span>Demo store</span><button class="cart-button" id="cart-button" title="Open shopping bag"><i data-lucide="shopping-bag"></i><span>Bag</span><b id="cart-count">0</b></button></div>
+  </header>
+  <main class="store-layout">
+    <aside class="sidebar">
+      <p class="eyebrow">THE COLLECTION</p>
+      <div id="category-nav" class="category-nav" role="group" aria-label="Product category"></div>
+      <div class="sidebar-note"><i data-lucide="package-check"></i><strong>Thoughtfully picked.<br>Ready for real life.</strong><p>Small essentials.<br>A good everyday.</p></div>
+      <div class="service-notes"><span><i data-lucide="truck"></i>Ships in 2-3 business days</span><span><i data-lucide="rotate-ccw"></i>30-day returns</span></div>
+    </aside>
+    <section class="catalog" aria-label="Product catalog">
+      <div class="collection-heading"><div><p class="eyebrow">LESS, BUT BETTER</p><h1>FORM essentials<span>.</span></h1><p>Useful things. Beautifully simple. Yours to make everyday.</p></div><div class="collection-mark" aria-hidden="true">F<span>/</span>01</div></div>
+      <div class="catalog-toolbar"><div class="search-field"><i data-lucide="search"></i><input id="search" type="search" placeholder="Search the collection" aria-label="Search products"></div><label class="sort-field"><span>Sort by</span><select id="sort" aria-label="Sort products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name</option></select></label></div>
+      <div class="results-bar"><p id="results-count" role="status">Loading collection...</p><span>Objects for the everyday</span></div>
+      <div id="product-grid" class="product-grid" aria-live="polite"><div class="empty-state">Loading the collection...</div></div>
+      <div class="collection-footer"><span>Buy less. Choose well.</span><span>THE FORM COLLECTION / 2026</span></div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="/">FORM<span class="brand-dot"></span></a><p>Good things for the way you live.</p><span>Demo payments only. No real charges.</span></footer>
+  <dialog id="cart-dialog" class="drawer" aria-labelledby="bag-title">
+    <div class="modal-heading"><div><p class="eyebrow">YOUR EVERYDAY PICKS</p><h2 id="bag-title">Shopping bag</h2></div><button class="icon-button" data-close="cart-dialog" aria-label="Close shopping bag" title="Close"><i data-lucide="x"></i></button></div>
+    <div id="cart-items" class="cart-items"></div><div id="cart-summary" class="cart-summary"></div>
+  </dialog>
+  <dialog id="checkout-dialog" class="checkout-dialog" aria-labelledby="checkout-title"><div class="modal-heading"><div><p class="eyebrow">ONE STEP CLOSER</p><h2 id="checkout-title">Checkout</h2></div><button class="icon-button" data-close="checkout-dialog" aria-label="Close checkout" title="Close"><i data-lucide="x"></i></button></div><div id="checkout-content"></div></dialog>
+  <dialog id="orders-dialog" class="orders-dialog" aria-labelledby="orders-title"><div class="modal-heading"><div><p class="eyebrow">FROM FORM TO YOU</p><h2 id="orders-title">My orders</h2></div><button class="icon-button" data-close="orders-dialog" aria-label="Close orders" title="Close"><i data-lucide="x"></i></button></div><div id="orders-list"></div></dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+</body>
+</html>
