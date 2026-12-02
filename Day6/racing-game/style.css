@@ -1,0 +1,81 @@
+* { box-sizing: border-box; }
+
+:root {
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #101522;
+  color: #f5f5f1;
+}
+
+body {
+  min-width: 280px;
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(ellipse at 75% 15%, #273347 0%, #161d2c 38%, #101522 75%);
+}
+
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.app { max-width: 1240px; margin: auto; padding: 30px 42px 25px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 19px; line-height: 1; font-weight: 900; letter-spacing: -.06em; }
+.brand > span:last-child > span { color: #dcfc74; }
+.brand small { display: block; color: #8995a8; font-size: 8px; letter-spacing: .15em; margin-top: 5px; }
+.brand-icon { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 10px; background: #dcfc74; color: #17201a; font-size: 21px; }
+.top-label { color: #9da8b7; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+.top-label span { color: #dcfc74; padding-left: 5px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 470px); gap: 80px; align-items: center; max-width: 1020px; margin: 55px auto 0; }
+.eyebrow { color: #a5b3be; font-size: 10px; font-weight: 800; letter-spacing: .18em; }
+.eyebrow span { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #d7fb70; box-shadow: 0 0 12px #d7fb70; }
+h1 { margin: 20px 0; font-size: clamp(54px, 7vw, 88px); line-height: .96; letter-spacing: -.075em; }
+h1 em { font-style: normal; color: #dcfc74; }
+.description { max-width: 350px; color: #aab5c5; font-size: 15px; line-height: 1.8; }
+.instructions { margin-top: 38px; padding: 20px; max-width: 335px; border: 1px solid #3a4656; border-radius: 14px; background: #ffffff07; }
+.instructions p { margin: 0 0 16px; color: #c1ccda; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+.instructions div { display: flex; align-items: center; gap: 6px; margin: 10px 0; color: #a9b5c5; font-size: 12px; }
+kbd { min-width: 30px; padding: 6px; border: 1px solid #566273; border-radius: 5px; background: #273344; color: white; font: 700 11px system-ui, sans-serif; text-align: center; }
+.instructions div span { margin-left: 6px; }
+.instructions small { display: block; color: #8795a8; font-size: 11px; line-height: 1.5; margin-top: 15px; }
+.tagline { color: #778798; font-size: 9px; font-weight: 800; letter-spacing: .12em; margin-top: 34px; }
+.tagline span { color: #d7fb70; font-size: 15px; padding-right: 7px; }
+.game-section { min-width: 0; }
+.dashboard { display: flex; align-items: center; gap: 38px; padding: 15px 20px; border: 1px solid #424e5b; border-bottom: 0; border-radius: 16px 16px 0 0; background: #222c39; }
+.dashboard div > span { display: block; color: #9daab9; font-size: 9px; font-weight: 800; letter-spacing: .13em; }
+.dashboard strong { display: block; margin-top: 4px; font-size: 22px; line-height: 1; }
+.dashboard strong small { color: #aab7bf; font-size: 10px; }
+.pause-button { margin-left: auto; width: 37px; height: 37px; border: 1px solid #56616d; border-radius: 9px; background: #313e4d; color: #e8f0ed; font-size: 16px; font-weight: 800; }
+.pause-button:disabled { opacity: .4; cursor: default; }
+.road-frame { position: relative; overflow: hidden; background: #1d2730; }
+canvas { display: block; width: 100%; height: auto; }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; background: #101824a8; }
+.overlay[hidden] { display: none; }
+.overlay-card { width: min(100%, 290px); padding: 28px 22px; border: 1px solid #66746f; border-radius: 17px; background: #1c2934ee; box-shadow: 0 15px 40px #0006; text-align: center; }
+.overlay-icon { display: grid; place-items: center; width: 42px; height: 42px; margin: 0 auto 15px; border-radius: 13px; background: #dcfc74; color: #273123; font-size: 23px; }
+.overlay-label { color: #c8ec75; font-size: 9px; font-weight: 800; letter-spacing: .15em; }
+.overlay-card h2 { margin: 10px 0; font-size: 29px; letter-spacing: -.05em; }
+.overlay-card > p:not(.overlay-label) { color: #b6c4ce; font-size: 12px; line-height: 1.5; }
+#start { width: 100%; margin-top: 12px; padding: 14px; border: 0; border-radius: 9px; background: #dcfc74; color: #202a1a; font-size: 10px; font-weight: 900; letter-spacing: .08em; }
+#start:hover { background: #e8ff9b; }
+#start span { margin-left: 12px; font-size: 15px; }
+.controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 18px; border: 1px solid #424e5b; border-top: 0; border-radius: 0 0 16px 16px; background: #222c39; }
+.controls > span { color: #9caab8; font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+.controls div { display: flex; gap: 8px; }
+.controls button { width: 46px; height: 36px; border: 1px solid #65726f; border-radius: 8px; background: #34444a; color: #e8f9cf; font-size: 20px; touch-action: manipulation; }
+.controls button:hover, .controls button:active { background: #506354; }
+.control-hint b { color: #d7fb70; }
+.game-status { min-height: 16px; margin: 8px 0 0; color: #9eacb8; font-size: 11px; text-align: center; }
+footer { display: flex; justify-content: space-between; gap: 15px; margin-top: 55px; color: #758392; font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+footer b { color: #d7fb70; }
+@media (max-width: 760px) {
+  .app { padding: 24px 18px; }
+  .layout { grid-template-columns: minmax(0, 470px); justify-content: center; gap: 25px; margin-top: 38px; }
+  h1 { font-size: 55px; margin: 14px 0; }
+  .description { font-size: 13px; }
+  .instructions { margin-top: 20px; max-width: none; }
+  .tagline { display: none; }
+  footer { margin-top: 30px; }
+}
+@media (max-width: 380px) {
+  .top-label, .control-hint, footer span:last-child { display: none; }
+  .dashboard { gap: 22px; }
+}
