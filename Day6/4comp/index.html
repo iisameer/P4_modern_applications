@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <h2>MyWebsite</h2>
+
+        <div>
+            <button onclick="showPage('home')">Home</button>
+            <button onclick="showPage('login')">Login</button>
+            <button onclick="showPage('signup')">Signup</button>
+            <button onclick="showPage('contact')">Contact</button>
+        </div>
+    </nav>
+
+    <!-- Home Component -->
+    <section id="home" class="page">
+        <h1>Welcome to My Website</h1>
+        <p>Explore our website and learn more about us.</p>
+        <button onclick="showPage('signup')">Get Started</button>
+    </section>
+
+    <!-- Login Component -->
+    <section id="login" class="page">
+        <h1>Login</h1>
+
+        <form onsubmit="login(event)">
+            <input type="email" id="loginEmail"
+                placeholder="Enter Email" required>
+
+            <input type="password" id="loginPassword"
+                placeholder="Enter Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+    </section>
+
+    <!-- Signup Component -->
+    <section id="signup" class="page">
+        <h1>Create Account</h1>
+
+        <form onsubmit="signup(event)">
+            <input type="text" id="name"
+                placeholder="Enter Name" required>
+
+            <input type="email" id="email"
+                placeholder="Enter Email" required>
+
+            <input type="password" id="password"
+                placeholder="Create Password" required>
+
+            <button type="submit">Signup</button>
+        </form>
+    </section>
+
+    <!-- Contact Component -->
+    <section id="contact" class="page">
+        <h1>Contact Us</h1>
+
+        <form onsubmit="contact(event)">
+            <input type="text" id="contactName"
+                placeholder="Your Name" required>
+
+            <input type="email" id="contactEmail"
+                placeholder="Your Email" required>
+
+            <textarea id="message"
+                placeholder="Your Message" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
